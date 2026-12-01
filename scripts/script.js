@@ -21,6 +21,13 @@ let pixelSize = 8;
 let emberCount = 60;
 let embers = [];
 
+//Variables to style the text
+let retroFont;
+let playerTextSize = 48;
+let messageTextSize = 24;
+let messageColor = "#fafafa";
+let outlineColor = "#000000";
+
 let flameColors = [
   "#B51D08", // Dark red
   "#FF2200", // Red
@@ -30,6 +37,11 @@ let flameColors = [
   "#FFCC00", // Yellow
   "#FFEE55", // Bright yellow
 ];
+
+//Reload sounds and fonts
+function preload() {
+  retroFont = loadFont("./fonts/PressStart2P-Regular.ttf");
+}
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
@@ -42,10 +54,7 @@ function draw() {
   // this if statement checks if the time between the player touching the floor and the duration of the flash has exceeded the total flash time
   //if not than it show the players name
   if (isFlashing && millis() - flashStart < flashDuration) {
-    fill("white");
-    textAlign(CENTER, CENTER);
-    textSize(100);
-    text(activePlayer, width / 2, height / 2);
+    drawPlayerMessage();
   } else {
     // resets everything here after the player touches the floor
     isFlashing = false;
@@ -82,6 +91,47 @@ function keyPressed() {
     isFlashing = true;
     flashStart = millis();
   }
+}
+
+//function for drawing the player touched the floor message
+function drawPlayerMessage() {
+  push();
+
+  textFont(retroFont);
+  textAlign(CENTER, CENTER);
+
+  let playerMessage = "PLAYER " + activePlayer;
+  let warningMessage = "HAS TOUCHED\nTHE FLOOR!";
+
+  let x = width / 2;
+  let y = height * 0.4;
+
+  // Black outline
+  stroke(outlineColor);
+  strokeWeight(6);
+  strokeJoin(MITER);
+
+  // Hard retro drop shadow
+  fill("#661100");
+
+  textSize(playerTextSize);
+  text(playerMessage, x + 5, y + 5);
+
+  textSize(messageTextSize);
+  textLeading(messageTextSize * 1.5);
+  text(warningMessage, x + 5, y + 75);
+
+  // Main player name
+  fill(messageColor);
+  textSize(playerTextSize);
+  text(playerMessage, x, y);
+
+  // Warning message
+  fill("#FFFFFF");
+  textSize(messageTextSize);
+  text(warningMessage, x, y + 70);
+
+  pop();
 }
 
 //function that creates the fire at the bottom
